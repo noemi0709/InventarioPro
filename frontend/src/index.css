@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --space-angel: #163E62;
+  --breonne-blue: #416799;
+  --calm-day: #72A7D6;
+  --bridal-white: #F2F1F2;
+  --york-plum: #DAC2EB;
+  --tiffany-stone: #A5A2DA;
+}
+
+body {
+  margin: 0;
+  background-color: #F2F1F2;
+  color: #163E62;
+}
+
+.hero-login-bg {
+  background-image: linear-gradient(to right, rgba(10, 26, 42, 0.88), rgba(22, 62, 98, 0.82)), url('/assets/warehouse-bg.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Print CSS for Formal Executive Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .report-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  @page {
+    size: letter landscape;
+    margin: 1.2cm;
+  }
+}

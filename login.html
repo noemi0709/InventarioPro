@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InventarioPro · Acceso al Sistema</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            palette: {
+              spaceAngel: '#163E62',
+              breonneBlue: '#416799',
+              calmDay: '#72A7D6',
+              bridalWhite: '#F2F1F2',
+              yorkPlum: '#DAC2EB',
+              tiffanyStone: '#A5A2DA',
+            }
+          },
+          boxShadow: {
+            'glass': '0 25px 50px -12px rgba(10, 26, 42, 0.85), 0 0 0 1px rgba(114, 167, 214, 0.25), inset 0 1px 0 rgba(242, 241, 242, 0.15)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --space-angel: #163E62;
+      --breonne-blue: #416799;
+      --calm-day: #72A7D6;
+      --bridal-white: #F2F1F2;
+      --york-plum: #DAC2EB;
+      --tiffany-stone: #A5A2DA;
+    }
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .hero-login-bg {
+      background-image: linear-gradient(to right, rgba(10, 26, 42, 0.88), rgba(22, 62, 98, 0.82)), url('assets/warehouse-bg.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #416799;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#163E62] text-[#F2F1F2] font-sans antialiased min-h-screen hero-login-bg flex flex-col justify-between selection:bg-[#72A7D6] selection:text-[#163E62]">
+
+  <!-- Header Superior -->
+  <header class="w-full px-6 py-5 flex items-center justify-between border-b border-[#72A7D6]/20 bg-[#163E62]/40 backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#163E62] to-[#72A7D6] border border-[#72A7D6]/50 flex items-center justify-center shadow-md">
+        <svg class="w-6 h-6 text-[#F2F1F2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <div>
+        <span class="text-xl font-display font-extrabold tracking-tight text-[#F2F1F2]">Inventario<span class="text-[#72A7D6]">Pro</span></span>
+        <span class="hidden sm:inline-block ml-3 px-2 py-0.5 rounded text-[10px] font-semibold bg-[#416799]/40 border border-[#72A7D6]/30 text-[#DAC2EB]">v2.4 Enterprise</span>
+      </div>
+    </div>
+
+    <!-- Acceso Rápido a Credenciales de Evaluación -->
+    <div class="flex items-center gap-3">
+      <button onclick="toggleCredentialsModal()" class="px-3.5 py-1.5 rounded-xl bg-[#416799]/40 hover:bg-[#416799]/80 border border-[#72A7D6]/40 text-[#F2F1F2] text-xs font-semibold flex items-center gap-2 transition-all hover:scale-105 shadow-sm">
+        <svg class="w-4 h-4 text-[#DAC2EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>Credenciales de Evaluación</span>
+      </button>
+      <a href="index.html" class="px-3.5 py-1.5 rounded-xl bg-[#72A7D6]/20 hover:bg-[#72A7D6]/40 border border-[#72A7D6]/50 text-xs font-semibold text-[#F2F1F2] transition-colors">
+        Ir a Aplicación &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal (2 Columnas) -->
+  <main class="w-full max-w-7xl mx-auto px-6 py-10 lg:py-16 flex-1 flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+      <!-- Columna Izquierda: Branding & Filosofía -->
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#163E62]/80 border border-[#72A7D6]/40 backdrop-blur-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-xs font-semibold tracking-wide text-[#DAC2EB] uppercase">Sistema de Control Operativo · UTMA</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.1] text-white">
+          Sabe qué hay,<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#72A7D6] via-[#DAC2EB] to-[#A5A2DA]">qué falta</span> y qué se movió.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#F2F1F2]/80 max-w-xl font-light leading-relaxed">
+          Plataforma web integral para trazabilidad de existencias en tiempo real, kardex automatizado, balance de seguridad y generación de reportes ejecutivos con control estricto de roles.
+        </p>
+
+        <!-- Chips Informativos de Rol -->
+        <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl">
+          <div class="p-3.5 rounded-2xl bg-[#163E62]/60 border border-[#72A7D6]/20 backdrop-blur-sm">
+            <div class="text-[11px] font-bold text-[#DAC2EB] uppercase tracking-wider">Administrador</div>
+            <div class="text-xs text-[#F2F1F2]/80 mt-1">Control maestro CRUD, altas/bajas, ajustes y reportes.</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#163E62]/60 border border-[#72A7D6]/20 backdrop-blur-sm">
+            <div class="text-[11px] font-bold text-[#72A7D6] uppercase tracking-wider">Almacenista</div>
+            <div class="text-xs text-[#F2F1F2]/80 mt-1">Entradas, salidas y conteos físicos de almacén.</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#163E62]/60 border border-[#72A7D6]/20 backdrop-blur-sm">
+            <div class="text-[11px] font-bold text-[#A5A2DA] uppercase tracking-wider">Consulta</div>
+            <div class="text-xs text-[#F2F1F2]/80 mt-1">Solo lectura para auditoría y emisión de balances.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Tarjeta de Acceso Estricto con Render 3D -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="w-full max-w-md bg-[#163E62]/85 backdrop-blur-xl border border-[#72A7D6]/35 rounded-3xl p-8 sm:p-9 shadow-glass relative overflow-hidden">
+          
+          <!-- Efecto de luz ambiental -->
+          <div class="absolute -top-24 -right-24 w-48 h-48 bg-[#72A7D6]/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-[#DAC2EB]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Cabecera de la Tarjeta: Título + 3D Render -->
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">Iniciar sesión</h2>
+              <p class="text-xs text-[#DAC2EB] mt-1 font-medium">Ingresa con tu correo y contraseña asignados.</p>
+            </div>
+            <div class="flex-shrink-0 w-20 h-20 -mt-2 -mr-1">
+              <img src="assets/boxes-3d.png" alt="Render Almacén 3D" class="w-full h-full object-contain filter drop-shadow-xl" />
+            </div>
+          </div>
+
+          <!-- Alerta de Error / Bloqueo Temporal -->
+          <div id="loginAlertBox" class="hidden mb-5 p-3.5 rounded-2xl bg-red-950/80 border border-red-500/50 flex items-start gap-3 text-xs text-red-200 transition-all">
+            <svg class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div id="loginAlertText" class="leading-relaxed font-medium">
+              <!-- Mensaje dinámico -->
+            </div>
+          </div>
+
+          <!-- Formulario de Acceso Estricto -->
+          <form id="loginForm" onsubmit="handleStrictLogin(event)" class="space-y-5">
+            <div>
+              <label for="loginEmail" class="block text-xs font-semibold text-[#F2F1F2]/90 mb-1.5 uppercase tracking-wider">Correo electrónico</label>
+              <div class="relative">
+                <input
+                  type="email"
+                  id="loginEmail"
+                  name="email"
+                  required
+                  placeholder="almacen@inventariopro.mx"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#102a42]/70 border border-[#72A7D6]/35 text-[#F2F1F2] placeholder-[#72A7D6]/40 text-sm focus:outline-none focus:ring-2 focus:ring-[#72A7D6] focus:border-transparent transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="loginPass" class="block text-xs font-semibold text-[#F2F1F2]/90 uppercase tracking-wider">Contraseña</label>
+                <button type="button" onclick="togglePassVisibility()" class="text-xs text-[#72A7D6] hover:text-[#DAC2EB] transition-colors focus:outline-none">
+                  <span id="passEyeText">Mostrar</span>
+                </button>
+              </div>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="loginPass"
+                  name="password"
+                  required
+                  placeholder="••••••••••••"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#102a42]/70 border border-[#72A7D6]/35 text-[#F2F1F2] placeholder-[#72A7D6]/40 text-sm focus:outline-none focus:ring-2 focus:ring-[#72A7D6] focus:border-transparent transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Botón Entrar -->
+            <button
+              type="submit"
+              id="btnLogin"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#72A7D6] to-[#A5A2DA] hover:from-[#A5A2DA] hover:to-[#72A7D6] text-[#163E62] text-sm font-bold shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              Entrar al Sistema
+            </button>
+          </form>
+
+          <!-- Footer de la Tarjeta -->
+          <div class="mt-6 pt-5 border-t border-[#72A7D6]/20 text-center">
+            <p class="text-xs text-[#F2F1F2]/60">
+              ¿Olvidaste tu contraseña? Solicita restablecimiento a un <span class="text-[#DAC2EB] font-semibold">Administrador</span>.
+            </p>
+            <button onclick="toggleCredentialsModal()" class="mt-3 text-xs text-[#72A7D6] hover:underline font-semibold flex items-center justify-center gap-1.5 mx-auto">
+              <span>Ver usuarios y credenciales de prueba autorizadas</span> &rarr;
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Inferior -->
+  <footer class="w-full px-6 py-4 border-t border-[#72A7D6]/20 bg-[#163E62]/40 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between text-xs text-[#F2F1F2]/60 gap-2">
+    <div>
+      <span>InventarioPro Enterprise &copy; 2026</span> · <span>Teteocan Technologies & UTMA</span>
+    </div>
+    <div class="flex items-center gap-4 text-[11px]">
+      <span class="text-emerald-400 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Servidor Operativo
+      </span>
+      <span>Base de Datos Segura</span>
+      <span>Roles Estrictos (RBAC)</span>
+    </div>
+  </footer>
+
+  <!-- Modal de Credenciales Autorizadas de Prueba -->
+  <div id="authCredentialsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#163E62] border border-[#72A7D6]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-[#72A7D6]/20">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-[#72A7D6]/20 border border-[#72A7D6]/40 flex items-center justify-center">
+            <svg class="w-4 h-4 text-[#72A7D6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-white text-base">Usuarios Autorizados para Pruebas</h3>
+            <p class="text-xs text-[#DAC2EB]">Haz clic en cualquier rol para autorrellenar los datos de acceso</p>
+          </div>
+        </div>
+        <button onclick="toggleCredentialsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="py-4 space-y-3">
+        <!-- Admin -->
+        <div onclick="fillLoginFields('admin@inventariopro.mx', 'Admin123!')" class="p-3.5 rounded-2xl bg-[#102a42]/80 hover:bg-[#102a42] border border-[#72A7D6]/30 cursor-pointer transition-all hover:scale-[1.01] flex items-center justify-between group">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#DAC2EB]/20 text-[#DAC2EB] border border-[#DAC2EB]/40">ADMINISTRADOR</span>
+              <span class="text-xs font-semibold text-white">Ana Torres</span>
+            </div>
+            <div class="text-xs text-[#72A7D6] mt-1 font-mono">admin@inventariopro.mx</div>
+            <div class="text-[11px] text-[#F2F1F2]/60 mt-0.5">Acceso maestro completo (CRUD de productos, categorías, movimientos y reportes).</div>
+          </div>
+          <span class="text-xs font-bold text-[#72A7D6] group-hover:text-white transition-colors">&rarr; Usar</span>
+        </div>
+
+        <!-- Almacenista -->
+        <div onclick="fillLoginFields('almacen@inventariopro.mx', 'Almacen123!')" class="p-3.5 rounded-2xl bg-[#102a42]/80 hover:bg-[#102a42] border border-[#72A7D6]/30 cursor-pointer transition-all hover:scale-[1.01] flex items-center justify-between group">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#72A7D6]/20 text-[#72A7D6] border border-[#72A7D6]/40">ALMACENISTA</span>
+              <span class="text-xs font-semibold text-white">Luis Mena</span>
+            </div>
+            <div class="text-xs text-[#72A7D6] mt-1 font-mono">almacen@inventariopro.mx</div>
+            <div class="text-[11px] text-[#F2F1F2]/60 mt-0.5">Registro de entradas y salidas, ajuste físico y consulta de existencias.</div>
+          </div>
+          <span class="text-xs font-bold text-[#72A7D6] group-hover:text-white transition-colors">&rarr; Usar</span>
+        </div>
+
+        <!-- Consulta -->
+        <div onclick="fillLoginFields('consulta@inventariopro.mx', 'Consulta123!')" class="p-3.5 rounded-2xl bg-[#102a42]/80 hover:bg-[#102a42] border border-[#72A7D6]/30 cursor-pointer transition-all hover:scale-[1.01] flex items-center justify-between group">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#A5A2DA]/20 text-[#A5A2DA] border border-[#A5A2DA]/40">CONSULTA</span>
+              <span class="text-xs font-semibold text-white">Carlos Gómez</span>
+            </div>
+            <div class="text-xs text-[#72A7D6] mt-1 font-mono">consulta@inventariopro.mx</div>
+            <div class="text-[11px] text-[#F2F1F2]/60 mt-0.5">Solo lectura. Puede emitir e imprimir reportes ejecutivos sin permisos de edición.</div>
+          </div>
+          <span class="text-xs font-bold text-[#72A7D6] group-hover:text-white transition-colors">&rarr; Usar</span>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#72A7D6]/20 flex justify-end">
+        <button onclick="toggleCredentialsModal()" class="px-4 py-2 rounded-xl bg-[#416799] hover:bg-[#72A7D6] text-white text-xs font-bold transition-colors">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. USUARIOS AUTORIZADOS DE PRUEBA (ESTRICTO)
+    const AUTHORIZED_USERS = [
+      {
+        email: 'admin@inventariopro.mx',
+        pass: 'Admin123!',
+        nombre: 'Ana Torres',
+        rol: 'Administrador',
+        avatar: 'AT'
+      },
+      {
+        email: 'almacen@inventariopro.mx',
+        pass: 'Almacen123!',
+        nombre: 'Luis Mena',
+        rol: 'Almacenista',
+        avatar: 'LM'
+      },
+      {
+        email: 'consulta@inventariopro.mx',
+        pass: 'Consulta123!',
+        nombre: 'Carlos Gómez',
+        rol: 'Consulta',
+        avatar: 'CG'
+      }
+    ];
+
+    let failedAttempts = 0;
+    let lockTimer = null;
+
+    function handleStrictLogin(e) {
+      e.preventDefault();
+      if (lockTimer) {
+        alert('Acceso bloqueado temporalmente. Por favor espera a que termine el tiempo.');
+        return;
+      }
+
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const alertBox = document.getElementById('loginAlertBox');
+      const alertText = document.getElementById('loginAlertText');
+
+      if (!email || !pass) {
+        alertBox.classList.remove('hidden');
+        alertText.innerHTML = '<span class="font-bold text-red-300">Datos incompletos.</span> Por favor ingresa tu correo y contraseña.';
+        return;
+      }
+
+      // Validar contra usuarios autorizados
+      const found = AUTHORIZED_USERS.find(u => u.email.toLowerCase() === email && u.pass === pass);
+
+      if (found) {
+        // Éxito
+        failedAttempts = 0;
+        alertBox.classList.add('hidden');
+        sessionStorage.setItem('inventariopro_user', JSON.stringify(found));
+        
+        // Botón en carga
+        const btn = document.getElementById('btnLogin');
+        btn.innerHTML = 'Accediendo al sistema...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 500);
+      } else {
+        // Falla
+        failedAttempts++;
+        const remaining = 3 - failedAttempts;
+        alertBox.classList.remove('hidden');
+
+        if (remaining <= 0) {
+          alertText.innerHTML = '<span class="font-bold text-red-300">Cuenta bloqueada temporalmente.</span> Has superado los 3 intentos permitidos. Espera 30 segundos.';
+          document.getElementById('btnLogin').disabled = true;
+          document.getElementById('btnLogin').classList.add('opacity-50', 'cursor-not-allowed');
+
+          let sec = 30;
+          lockTimer = setInterval(() => {
+            sec--;
+            alertText.innerHTML = `<span class="font-bold text-red-300">Bloqueo temporal activo:</span> Intenta de nuevo en ${sec} segundos...`;
+            if (sec <= 0) {
+              clearInterval(lockTimer);
+              lockTimer = null;
+              failedAttempts = 0;
+              document.getElementById('btnLogin').disabled = false;
+              document.getElementById('btnLogin').classList.remove('opacity-50', 'cursor-not-allowed');
+              alertBox.classList.add('hidden');
+            }
+          }, 1000);
+        } else {
+          alertText.innerHTML = `<span class="font-bold text-[#FECACA]">Correo o contraseña incorrectos.</span> Te quedan ${remaining} intento(s) antes del bloqueo temporal.`;
+        }
+      }
+    }
+
+    function togglePassVisibility() {
+      const p = document.getElementById('loginPass');
+      const text = document.getElementById('passEyeText');
+      if (p.type === 'password') {
+        p.type = 'text';
+        text.textContent = 'Ocultar';
+      } else {
+        p.type = 'password';
+        text.textContent = 'Mostrar';
+      }
+    }
+
+    function toggleCredentialsModal() {
+      const m = document.getElementById('authCredentialsModal');
+      m.classList.toggle('hidden');
+    }
+
+    function fillLoginFields(email, pass) {
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginPass').value = pass;
+      toggleCredentialsModal();
+      document.getElementById('loginEmail').focus();
+    }
+  </script>
+</body>
+</html>
